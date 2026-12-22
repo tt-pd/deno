@@ -17,9 +17,11 @@ jobs:
   bench:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 120
+    env: { FAST_CACHE_METRICS: "1" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, sparse-checkout: .bench }
+      - uses: oven-sh/setup-bun@v2
       - name: prepare dirs
         run: mkdir -p target
       - name: clean + generate payload
